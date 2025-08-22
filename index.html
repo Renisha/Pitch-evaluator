@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Pitch Evaluator - Voice Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="header">
+                <h1>Project Pitch Evaluator</h1>
+                <p class="subtitle">AI-Powered Voice Assessment for 2025 Innovation</p>
+            </div>
+            
+            <div class="card">
+                <div class="card__body">
+                    <h2>Evaluation Criteria (30 Points Total)</h2>
+                    
+                    <div class="criteria-grid">
+                        <div class="criteria-section">
+                            <h3>Presentation Skills (25 Points)</h3>
+                            <ul class="criteria-list">
+                                <li><strong>Content Organization (5 pts):</strong> Clarity, logical flow, structure</li>
+                                <li><strong>Delivery & Communication (5 pts):</strong> Voice clarity, confidence, pace</li>
+                                <li><strong>Technical Knowledge (5 pts):</strong> Depth, accuracy, expertise</li>
+                                <li><strong>Problem-Solving (5 pts):</strong> Approach, feasibility, critical thinking</li>
+                                <li><strong>Innovation & Creativity (5 pts):</strong> Uniqueness, forward-thinking</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="criteria-section">
+                            <h3>Societal/Industry Relevance (5 Points)</h3>
+                            <ul class="criteria-list">
+                                <li><strong>2025 Technology Alignment:</strong> AI/ML, Quantum, IoT, etc.</li>
+                                <li><strong>Social Impact:</strong> Real-world benefits and applications</li>
+                                <li><strong>Market Viability:</strong> Scalability and commercial potential</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="anti-cheat-info">
+                        <h4>🛡️ Anti-Cheating Measures Active</h4>
+                        <p>Voice pattern analysis, authenticity verification, and content originality checks ensure academic integrity.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn--primary btn--lg" onclick="startEvaluation()">
+                🎙️ Start Voice Pitch Evaluation
+            </button>
+        </div>
+
+        <!-- Voice Setup Screen -->
+        <div id="setup-screen" class="screen">
+            <div class="header">
+                <h2>Voice Setup & Calibration</h2>
+                <p>Please allow microphone access and test your audio</p>
+            </div>
+            
+            <div class="card">
+                <div class="card__body">
+                    <div class="voice-setup">
+                        <div class="microphone-icon">🎤</div>
+                        <div id="permission-status" class="status status--info">Requesting microphone permission...</div>
+                        
+                        <div id="voice-test" class="hidden">
+                            <h4>Voice Calibration Test</h4>
+                            <p>Please say: "This is my authentic voice for the project pitch evaluation"</p>
+                            <button id="calibrate-btn" class="btn btn--secondary">Start Calibration</button>
+                            <div id="calibration-feedback"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="btn btn--outline" onclick="goToScreen('welcome-screen')">← Back</button>
+                <button id="proceed-to-recording" class="btn btn--primary" disabled onclick="goToScreen('recording-screen')">
+                    Continue to Recording →
+                </button>
+            </div>
+        </div>
+
+        <!-- Recording Screen -->
+        <div id="recording-screen" class="screen">
+            <div class="header">
+                <h2>Project Pitch Recording</h2>
+                <p>Present your project idea clearly and confidently. Recommended duration: 3-5 minutes</p>
+            </div>
+            
+            <div class="recording-interface">
+                <div class="timer-display">
+                    <span id="timer">00:00</span>
+                </div>
+                
+                <div class="record-button-container">
+                    <button id="record-btn" class="record-button">
+                        <div class="record-icon">🎙️</div>
+                        <span class="record-text">Click to Start Recording</span>
+                    </button>
+                </div>
+                
+                <div class="recording-status">
+                    <div id="recording-indicator" class="status-indicator">
+                        <div class="pulse-dot"></div>
+                        <span>Ready to Record</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card__body">
+                    <h4>Live Transcription</h4>
+                    <div id="transcription" class="transcription-box">
+                        Your speech will appear here in real-time...
+                    </div>
+                    
+                    <div class="anti-cheat-indicators">
+                        <h5>Authenticity Checks</h5>
+                        <div class="check-grid">
+                            <div class="check-item">
+                                <span id="voice-pattern-check" class="status status--info">Voice Pattern</span>
+                            </div>
+                            <div class="check-item">
+                                <span id="speech-flow-check" class="status status--info">Natural Flow</span>
+                            </div>
+                            <div class="check-item">
+                                <span id="audio-auth-check" class="status status--info">Audio Authenticity</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="btn btn--outline" onclick="goToScreen('setup-screen')">← Back to Setup</button>
+                <button id="finish-recording" class="btn btn--primary" disabled onclick="finishRecording()">
+                    Finish Recording & Evaluate →
+                </button>
+            </div>
+        </div>
+
+        <!-- Analysis Screen -->
+        <div id="analysis-screen" class="screen">
+            <div class="header">
+                <h2>Analyzing Your Pitch</h2>
+                <p>Please wait while we evaluate your presentation...</p>
+            </div>
+            
+            <div class="analysis-progress">
+                <div class="progress-steps">
+                    <div class="step active" id="step-transcription">
+                        <div class="step-icon">📝</div>
+                        <div class="step-label">Processing Transcription</div>
+                    </div>
+                    <div class="step" id="step-authenticity">
+                        <div class="step-icon">🛡️</div>
+                        <div class="step-label">Verifying Authenticity</div>
+                    </div>
+                    <div class="step" id="step-evaluation">
+                        <div class="step-icon">🎯</div>
+                        <div class="step-label">Evaluating Content</div>
+                    </div>
+                    <div class="step" id="step-report">
+                        <div class="step-icon">📊</div>
+                        <div class="step-label">Generating Report</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card__body">
+                    <div id="analysis-details">
+                        <p>Analyzing voice patterns and content quality...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="header">
+                <h2>Evaluation Report</h2>
+                <p>Your project pitch assessment results</p>
+            </div>
+            
+            <div class="results-container">
+                <div class="score-summary card">
+                    <div class="card__body">
+                        <div class="total-score">
+                            <div class="score-circle">
+                                <span id="total-score">0</span>
+                                <span class="score-max">/30</span>
+                            </div>
+                            <div class="grade-info">
+                                <div id="grade-level" class="grade"></div>
+                                <div id="grade-description"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detailed-scores">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Detailed Breakdown</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="score-breakdown"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="suggestions">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Improvement Suggestions</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="improvement-suggestions"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="trend-alignment">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>2025 Technology Alignment</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="trend-analysis"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn--secondary" onclick="exportReport()">📄 Export Report</button>
+                <button class="btn btn--outline" onclick="startNewEvaluation()">🔄 New Evaluation</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
